@@ -83,6 +83,25 @@ namespace AquiTourism.API.Controllers.V1
             return Ok(result);
         }
 
+        [HttpGet("me")]
+        public async Task<IActionResult> GetMe(int id)
+        {
+            var operatorIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+            if (operatorIdClaim == null || !int.TryParse(operatorIdClaim.Value, out var operatorId))
+            {
+                return Unauthorized();
+            }
+
+            var result = await _operatorAppService.GetByIdAsync(operatorId);
+
+            if (result == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(result);
+        }
+
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] OperatorLoginViewModel model)
         {

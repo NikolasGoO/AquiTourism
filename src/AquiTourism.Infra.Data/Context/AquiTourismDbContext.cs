@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AquiTourism.Domain.Entities;
 
 namespace AquiTourism.Infra.Data.Context
 {
@@ -22,5 +23,7 @@ namespace AquiTourism.Infra.Data.Context
 
             base.OnModelCreating(modelBuilder);
         }
+
+        public DbSet<Operator> User { get; set; }
     }
 }

@@ -13,7 +13,7 @@ namespace AquiTourism.Infra.Data.Context
         public AquiTourismDbContext CreateDbContext(string[] args)
         {
             var optionsBuilder = new DbContextOptionsBuilder<AquiTourismDbContext>();
-            optionsBuilder.UseSqlServer("Server=DESKTOP-DAK4ILI\\LOCALDB;Database=AquiTourismDB;User ID=Desenvolvedor;Password=desenvolvedorAqui;TrustServerCertificate=true"); 
+            optionsBuilder.UseSqlServer("Server=localhost, 1433;Database=AquiTourismDB;Integrated Security=True;TrustServerCertificate=True;"); 
             return new AquiTourismDbContext(optionsBuilder.Options);
         }
     }
